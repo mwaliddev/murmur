@@ -34,4 +34,10 @@ export default [
       'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
+  {
+    files: ['loadtest/k6.js'],
+    languageOptions: {
+      globals: { __ENV: 'readonly' },
+    },
+  },
 ];

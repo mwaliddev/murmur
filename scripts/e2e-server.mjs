@@ -97,17 +97,19 @@ let closing = false;
 async function shutdown() {
   if (closing) return;
   closing = true;
+  console.info('shutdown: starting');
   const failsafe = setTimeout(() => {
     if (redis.exitCode === null) redis.kill('SIGKILL');
     process.exit(1);
   }, 15_000);
   failsafe.unref();
+  console.info('shutdown: closing app');
   await Promise.race([
     app.close().catch(() => {}),
     new Promise((resolve) => setTimeout(resolve, 10_000)),
   ]);
-  console.info(`shutdown: redis pid=${redis.pid} exit=${redis.exitCode}`);
-  if (redis.exitCode === null) console.info(`shutdown: redis kill sent=${redis.kill('SIGTERM')}`);
+  console.info('shutdown: app closed');
+  if (redis.exitCode === null) redis.kill('SIGTERM');
   await new Promise((resolve) => {
     if (redis.exitCode !== null) return resolve(undefined);
     const timer = setTimeout(() => {
@@ -119,7 +121,6 @@ async function shutdown() {
       resolve(undefined);
     });
   });
-  console.info(`shutdown: redis after wait exit=${redis.exitCode}`);
   if (redis.exitCode === null) {
     try {
       process.kill(redis.pid, 'SIGKILL');
@@ -127,13 +128,22 @@ async function shutdown() {
       // Already gone.
     }
   }
+  console.info('shutdown: redis stopped');
   await Promise.race([
     postgres.stop().catch(() => {}),
     new Promise((resolve) => setTimeout(resolve, 5_000)),
   ]);
+  console.info('shutdown: postgres stopped');
   clearTimeout(failsafe);
   process.exit(0);
 }
 
-process.on('SIGTERM', () => void shutdown());
-process.on('SIGINT', () => void shutdown());
+console.info('shutdown handlers registered');
+process.on('SIGTERM', () => {
+  console.info('received SIGTERM');
+  void shutdown();
+});
+process.on('SIGINT', () => {
+  console.info('received SIGINT');
+  void shutdown();
+});
