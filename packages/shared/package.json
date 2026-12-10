@@ -1,0 +1,23 @@
+{
+  "name": "@murmur/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared validation schemas, protocol contracts and design tokens for Murmur.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./protocol": "./src/protocol.js",
+    "./palette": "./src/palette.js"
+  },
+  "dependencies": {
+    "zod": "4.1.13"
+  },
+  "scripts": {
+    "build": "node --check src/index.js && node --check src/protocol.js && node --check src/palette.js",
+    "test:unit": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "4.0.15"
+  }
+}

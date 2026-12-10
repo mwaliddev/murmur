@@ -1,0 +1,147 @@
+/* Generated from packages/shared/src/palette.js. Do not edit by hand. */
+.room-tone-indigo {
+  --room-accent: #4338ca;
+  --room-on-accent: #ffffff;
+  --room-soft: #eef2ff;
+  --room-on-soft: #312e81;
+  --room-border: #c7d2fe;
+  --room-glow: rgba(67, 56, 202, 0.28);
+}
+
+.room-tone-teal {
+  --room-accent: #0f766e;
+  --room-on-accent: #ffffff;
+  --room-soft: #ecfdf5;
+  --room-on-soft: #134e4a;
+  --room-border: #99f6e4;
+  --room-glow: rgba(15, 118, 110, 0.26);
+}
+
+.room-tone-amber {
+  --room-accent: #92400e;
+  --room-on-accent: #ffffff;
+  --room-soft: #fffbeb;
+  --room-on-soft: #78350f;
+  --room-border: #fcd34d;
+  --room-glow: rgba(146, 64, 14, 0.24);
+}
+
+.room-tone-rose {
+  --room-accent: #9f1239;
+  --room-on-accent: #ffffff;
+  --room-soft: #fff1f2;
+  --room-on-soft: #881337;
+  --room-border: #fecdd3;
+  --room-glow: rgba(159, 18, 57, 0.24);
+}
+
+.room-tone-violet {
+  --room-accent: #6d28d9;
+  --room-on-accent: #ffffff;
+  --room-soft: #f5f3ff;
+  --room-on-soft: #4c1d95;
+  --room-border: #ddd6fe;
+  --room-glow: rgba(109, 40, 217, 0.26);
+}
+
+.room-tone-lime {
+  --room-accent: #3f6212;
+  --room-on-accent: #ffffff;
+  --room-soft: #f7fee7;
+  --room-on-soft: #365314;
+  --room-border: #d9f99d;
+  --room-glow: rgba(63, 98, 18, 0.24);
+}
+
+.room-tone-sky {
+  --room-accent: #075985;
+  --room-on-accent: #ffffff;
+  --room-soft: #f0f9ff;
+  --room-on-soft: #0c4a6e;
+  --room-border: #bae6fd;
+  --room-glow: rgba(7, 89, 133, 0.24);
+}
+
+.room-tone-clay {
+  --room-accent: #9a3412;
+  --room-on-accent: #ffffff;
+  --room-soft: #fff7ed;
+  --room-on-soft: #7c2d12;
+  --room-border: #fed7aa;
+  --room-glow: rgba(154, 52, 18, 0.24);
+}
+
+[data-theme="dark"] {
+  .room-tone-indigo {
+    --room-accent: #a5b4fc;
+    --room-on-accent: #17153a;
+    --room-soft: #242254;
+    --room-on-soft: #e0e7ff;
+    --room-border: #4f4a9a;
+    --room-glow: rgba(165, 180, 252, 0.35);
+  }
+
+  .room-tone-teal {
+    --room-accent: #5eead4;
+    --room-on-accent: #082f2c;
+    --room-soft: #123f3a;
+    --room-on-soft: #ccfbf1;
+    --room-border: #2b7a70;
+    --room-glow: rgba(94, 234, 212, 0.32);
+  }
+
+  .room-tone-amber {
+    --room-accent: #fcd34d;
+    --room-on-accent: #3b2503;
+    --room-soft: #4a3510;
+    --room-on-soft: #fef3c7;
+    --room-border: #a97c18;
+    --room-glow: rgba(252, 211, 77, 0.3);
+  }
+
+  .room-tone-rose {
+    --room-accent: #fda4af;
+    --room-on-accent: #4c0519;
+    --room-soft: #4d1a2a;
+    --room-on-soft: #ffe4e6;
+    --room-border: #9f3b52;
+    --room-glow: rgba(253, 164, 175, 0.32);
+  }
+
+  .room-tone-violet {
+    --room-accent: #c4b5fd;
+    --room-on-accent: #2e1065;
+    --room-soft: #322159;
+    --room-on-soft: #ede9fe;
+    --room-border: #6d5a9c;
+    --room-glow: rgba(196, 181, 253, 0.32);
+  }
+
+  .room-tone-lime {
+    --room-accent: #bef264;
+    --room-on-accent: #1a2e05;
+    --room-soft: #2c3d12;
+    --room-on-soft: #ecfccb;
+    --room-border: #6b8d23;
+    --room-glow: rgba(190, 242, 100, 0.3);
+  }
+
+  .room-tone-sky {
+    --room-accent: #7dd3fc;
+    --room-on-accent: #082f49;
+    --room-soft: #163c52;
+    --room-on-soft: #e0f2fe;
+    --room-border: #2e7da3;
+    --room-glow: rgba(125, 211, 252, 0.32);
+  }
+
+  .room-tone-clay {
+    --room-accent: #fdba74;
+    --room-on-accent: #431407;
+    --room-soft: #4a2a17;
+    --room-on-soft: #ffedd5;
+    --room-border: #9c5a2d;
+    --room-glow: rgba(253, 186, 116, 0.32);
+  }
+
+}

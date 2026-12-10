@@ -1,0 +1,40 @@
+{
+  "name": "murmur",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Murmur — a real-time chat application with per-room colour identities.",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @murmur/server & npm run dev -w @murmur/web",
+    "dev:services": "node scripts/dev-services.mjs",
+    "build": "npm run build -w @murmur/shared && npm run build -w @murmur/web",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "npm run test:unit -w @murmur/shared && npm run test:unit -w @murmur/server && npm run test:unit -w @murmur/web",
+    "test:integration": "npm run test:integration -w @murmur/server",
+    "test:e2e": "npm run test:e2e -w @murmur/web",
+    "test:load": "node scripts/loadtest.mjs",
+    "migrate": "npm run migrate -w @murmur/server",
+    "migrate:rollback": "npm run migrate:rollback -w @murmur/server",
+    "seed": "npm run seed -w @murmur/server",
+    "audit": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "eslint": "9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "globals": "16.5.0",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  }
+}

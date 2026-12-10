@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": [
+    "apps/server/src/**/*.js",
+    "apps/server/src/**/*.d.ts",
+    "apps/web/src/**/*.js",
+    "apps/web/src/**/*.jsx",
+    "packages/shared/src/**/*.js",
+    "scripts/**/*.mjs"
+  ],
+  "exclude": ["**/node_modules/**", "**/dist/**"]
+}
