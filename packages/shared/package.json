@@ -11,13 +11,13 @@
     "./palette": "./src/palette.js"
   },
   "dependencies": {
-    "zod": "4.1.13"
+    "zod": "^4.6.7"
   },
   "scripts": {
     "build": "node --check src/index.js && node --check src/protocol.js && node --check src/palette.js",
     "test:unit": "vitest run"
   },
   "devDependencies": {
-    "vitest": "4.0.15"
+    "vitest": "^4.1.12"
   }
 }

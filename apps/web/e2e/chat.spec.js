@@ -24,7 +24,7 @@ test('two people share a room in real time', async ({ browser }) => {
   const bob = await bobContext.newPage();
 
   await signUp(ada, { name: 'Ada E2E', email: `${suffix}-ada@example.com` });
-  await ada.getByRole('button', { name: 'Create a room' }).click();
+  await ada.getByTitle('Create a room').click();
   await ada.getByLabel('Room name').fill(roomName);
   await ada.getByRole('radio', { name: /Teal/ }).check();
   await ada.getByRole('button', { name: 'Create room' }).click();
