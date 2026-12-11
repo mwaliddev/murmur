@@ -6,10 +6,10 @@ import EmbeddedPostgres from 'embedded-postgres';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const pgDir = process.env.DEV_PG_DIR ?? '/tmp/opencode/murmur-dev-pg';
+const pgDir = process.env.DEV_PG_DIR ?? '/tmp/murmur-dev-pg';
 const pgPort = Number(process.env.DEV_PG_PORT ?? 5432);
 const redisPort = Number(process.env.DEV_REDIS_PORT ?? 6379);
-const redisDir = '/tmp/opencode/murmur-dev-redis';
+const redisDir = '/tmp/murmur-dev-redis';
 
 await rm(pgDir, { recursive: true, force: true });
 await mkdir(pgDir, { recursive: true });

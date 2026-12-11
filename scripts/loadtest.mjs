@@ -199,7 +199,7 @@ try {
       env: {
         ...process.env,
         E2E_PORT: String(port),
-        E2E_PG_DIR: '/tmp/opencode/murmur-load-pg',
+        E2E_PG_DIR: '/tmp/murmur-load-pg',
         E2E_PG_PORT: '55438',
         E2E_REDIS_PORT: '56384',
         E2E_ORIGIN: origin,

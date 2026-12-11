@@ -13,7 +13,7 @@ import { migrateUp } from '../../src/db/migrate.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const redisBinary = path.resolve(here, '../../../../.dev/redis-server');
-const pgDir = '/tmp/opencode/murmur-pg-integration';
+const pgDir = '/tmp/murmur-pg-integration';
 const PG_PORT = 55_433;
 const REDIS_PORT = 56_381;
 const PG_URL = `postgres://murmur:murmur@127.0.0.1:${PG_PORT}/murmur`;
@@ -187,7 +187,6 @@ async function createRoom(app, session, overrides = {}) {
 
 beforeAll(async () => {
   await mkdir(pgDir, { recursive: true });
-  await mkdir('/tmp/opencode/murmur-redis-integration', { recursive: true });
   postgres = new EmbeddedPostgres({
     databaseDir: pgDir,
     user: 'murmur',
@@ -208,7 +207,7 @@ beforeAll(async () => {
     '--bind', '127.0.0.1',
     '--save', '',
     '--appendonly', 'no',
-    '--dir', '/tmp/opencode/murmur-redis-integration',
+    '--dir', '/tmp/murmur-redis-integration',
   ], { stdio: ['ignore', 'pipe', 'pipe'] });
   await waitForRedis(redisProcess);
 

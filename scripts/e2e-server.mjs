@@ -7,7 +7,7 @@ import EmbeddedPostgres from 'embedded-postgres';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const port = Number(process.env.E2E_PORT ?? 3000);
-const pgDir = process.env.E2E_PG_DIR ?? '/tmp/opencode/murmur-e2e-pg';
+const pgDir = process.env.E2E_PG_DIR ?? '/tmp/murmur-e2e-pg';
 const pgPort = Number(process.env.E2E_PG_PORT ?? 55_436);
 const redisPort = Number(process.env.E2E_REDIS_PORT ?? 56_383);
 const databaseUrl = `postgres://murmur:murmur@127.0.0.1:${pgPort}/murmur`;
@@ -16,7 +16,7 @@ const origin = process.env.E2E_ORIGIN ?? 'http://127.0.0.1:5173';
 
 await rm(pgDir, { recursive: true, force: true });
 await mkdir(pgDir, { recursive: true });
-await mkdir('/tmp/opencode/murmur-e2e-redis', { recursive: true });
+await mkdir('/tmp/murmur-e2e-redis', { recursive: true });
 
 const postgres = new EmbeddedPostgres({
   databaseDir: pgDir,
@@ -42,7 +42,7 @@ async function startRedis() {
     '--bind', '127.0.0.1',
     '--save', '',
     '--appendonly', 'no',
-    '--dir', '/tmp/opencode/murmur-e2e-redis',
+    '--dir', '/tmp/murmur-e2e-redis',
   ], { stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((resolve, reject) => {
     let output = '';
